@@ -655,6 +655,19 @@ body#letter > .button-wrap {
   z-index: 100;
 }
 
+/* Clarify button wrapper overrides for bottom-left */
+body#letter > .button-wrap.clarify-wrap {
+  left: 16px;
+  right: auto;
+  bottom: 16px;
+}
+
+/* Optional: clarify button text sizing */
+.clarify-btn span {
+  padding-inline: 1.2em;
+  padding-block: 0.6em;
+}
+
 /* Prevent mute button wrapper from rotating */
 body#home > .button-wrap:has(button:active),
 body#letter > .button-wrap:has(button:active) {

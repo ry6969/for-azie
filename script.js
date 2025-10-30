@@ -184,8 +184,32 @@ function homeInit(){
 
 /* ---------- LETTER ---------- */
 function letterInit(){
-  // Letter chapters: one chapter per slide
-  const paragraphs = [
+  // Letter chapters (two versions): one chapter per slide
+  const originalParagraphs = [
+    `
+      <h3>Chapter 1</h3>
+      <p>To my dearest Azie,</p>
+      <p> Honestly, I don’t know how to begin this letter and what to say first. It’s like my head is filled with so much thoughts — things that I want to say to you to tell you how much I care and love you. But I know one thing, that I love you more than words could ever describe and here’s why:</p>
+    `,
+    `
+      <h3>Chapter 2</h3>
+      <p> Right at the first day we met, I already saw that gentleness in you that drawn me in a way that I really can’t explain — like a moth drawn into a flame. But that fire of yours wasn’t harmful, it was warm and peaceful like a ray of sun perfectly hitting the skin on the early morning. It has been months since it first happened but whenever I remember the time that we’re playing with the hamsters, and that accidental hand touch, Im still feeling that romantic excitement and find myself grinning like an idiot. Honestly, I’m one heck of a lucky guy that you took interest in me despite my rather “rizzless” way of flirting </p>
+    `,
+    `
+      <h3>Chapter 3</h3>
+      <p>Days, weeks, and months have passed but nothing ever changed — I’m still someone whose so love-struck with you. Your laugh, your smile, your voice all of it is simply irressistibly adorable. I love the way you think, the way you speak, and the way you are as a person. They all say that no human is perfect, and no matter how true that is, somehow everything that you are just seems so perfect to me — not because i’m exagerrating but I simply saw your flaws just as loveable like the rest of you and that will never ever change, I promise.</p>
+    `,
+    `
+      <h3>Chapter 4</h3>
+      <p>We have gone through a lot of things, we had our highs and lows. We have also went through the things that I never wished happened, those things that made you cry, those things that troubled you. I know it’s not entirely my fault, but it still hurts to see you going through so much just to stay with me, and with all my heart I tell you, I appreciate you, your strength, and everything that you did for us. You never left me even if things got so rough that I was at the point of breaking, even when my own pain started hurting you too, you showed up and never left my side. You we’re the one who saved me from the suffering that my life had caused me. I have never experienced this kind of love before. You we’re the one who made me believe that someone like me is still worthy of being loved, and it was just so beautiful. </p>
+    `,
+    `
+      <h3>Chapter 5</h3>
+      <p> I have since long decided to become the best version of myself, not because I still think that I’m bad but simply because you deserved so much more. It took quite a while, and I apologize for that but now I’m here, a better, more grounded version of me. I dedicate this growth of mine to you, the one who inspired me to become better. I have long yearned for the day that I can finally face you and your family with no doubt no hesitations, that I no longer cower behind my own fears of not being enough, those days are over. I’m here, and very much ready to court you and this time do it right. I want to show you just how much I love you and how my intensions are sincere, and this time I’ll make sure it’s more obvious. With much anticipation and love, I would like to ask you again...</p>
+    `
+  ];
+
+  const modifiedParagraphs = [
     `
       <h3>Chapter 1</h3>
       <p>To my dearest Azie,</p>
@@ -222,6 +246,8 @@ function letterInit(){
   const finalArea = $('#finalArea');
   const navRow = document.querySelector('.nav-row');
   let index = 0;
+  let showingModified = false; // default to ORIGINAL
+  let currentSet = originalParagraphs;
 
   // Audio: play track2 and handle autoplay restrictions
   const music = $('#letterMusic');
@@ -282,7 +308,7 @@ function letterInit(){
     textArea.classList.add('fade-out');
     setTimeout(()=>{
       // Inject HTML so headings and paragraphs render properly
-      textArea.innerHTML = paragraphs[i];
+      textArea.innerHTML = currentSet[i];
       textArea.classList.remove('fade-out');
       textArea.classList.add('fade-in');
       setTimeout(()=> textArea.classList.remove('fade-in'), 500);
@@ -290,11 +316,11 @@ function letterInit(){
   }
 
   // Initial render
-  if(textArea) textArea.innerHTML = paragraphs[index];
+  if(textArea) textArea.innerHTML = currentSet[index];
 
   if(next){
     next.addEventListener('click', ()=>{
-      if(index < paragraphs.length - 1){
+      if(index < currentSet.length - 1){
         index++;
         render(index);
       } else {
@@ -307,6 +333,31 @@ function letterInit(){
   }
 
   if(prev){
+  // Clarify toggle button
+  const clarifyBtn = document.getElementById('clarifyBtn');
+  if(clarifyBtn){
+    const label = clarifyBtn.querySelector('span');
+    const updateLabel = () => {
+      if(!label) return;
+      label.textContent = showingModified ? 'show original' : 'clarify';
+    };
+    updateLabel();
+
+    clarifyBtn.addEventListener('click', ()=>{
+      // If final question is showing, just toggle state and leave UI as-is
+      const isAtFinal = finalArea && finalArea.style.display === 'flex';
+
+      showingModified = !showingModified;
+      currentSet = showingModified ? modifiedParagraphs : originalParagraphs;
+      updateLabel();
+
+      if(!isAtFinal){
+        // Re-render the current slide with the selected version
+        render(index);
+      }
+    });
+  }
+ 
     prev.addEventListener('click', ()=>{
       if(index > 0){
         index--;
