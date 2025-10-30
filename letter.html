@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Letter</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body id="letter">
+<main class="letter-container">
+<div class="paper">
+<div id="textArea" class="text-area">
+<!-- Paragraphs will be injected here by JS -->
+</div>
+
+
+<div class="nav-row">
+<div class="button-wrap">
+  <div class="button-shadow"></div>
+  <button id="prevBtn" class="nav"><span>Previous</span></button>
+</div>
+<div class="button-wrap">
+  <div class="button-shadow"></div>
+  <button id="nextBtn" class="nav"><span>Next</span></button>
+</div>
+</div>
+
+
+<div id="finalArea" class="final-area" style="display:none">
+<h2>May I have the honor of courting you?</h2>
+<div class="choice-row">
+<div class="button-wrap">
+  <div class="button-shadow"></div>
+  <button id="yesBtn" class="yes"><span>Yes</span></button>
+</div>
+<div class="button-wrap">
+  <div class="button-shadow"></div>
+  <button id="noBtn" class="no"><span>No</span></button>
+</div>
+</div>
+</div>
+</div>
+</main>
+
+
+<audio id="letterMusic" src="assets/track2.mp3" loop preload="auto" autoplay playsinline></audio>
+
+<div class="button-wrap">
+  <div class="button-shadow"></div>
+  <button id="muteBtn" class="mute-btn">
+    <img src="assets/unmute.png" alt="unmute" class="mute-icon" />
+  </button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

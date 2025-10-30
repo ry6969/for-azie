@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Letter</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body id="letter">
+<main class="letter-container">
+<div class="paper">
+<div id="textArea" class="text-area">
+<!-- Paragraphs will be injected here by JS -->
+</div>
+
+
+<div class="nav-row">
+<button id="prevBtn" class="nav">Previous</button>
+<button id="nextBtn" class="nav">Next</button>
+</div>
+
+
+<div id="finalArea" class="final-area" style="display:none">
+<h2>May I court you?</h2>
+<div class="choice-row">
+<button id="yesBtn" class="yes">Yes</button>
+<button id="noBtn" class="no">No</button>
+</div>
+</div>
+</div>
+</main>
+
+
+<audio id="letterMusic" src="assets/music2.mp3" loop></audio>
+
+
+<script src="script.js"></script>
+</body>
+</html>

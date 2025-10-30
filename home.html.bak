@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Home</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body id="home">
+<header class="home-header">
+<h2 class="center">Home</h2>
+</header>
+
+
+<section class="boxes-wrapper">
+<div class="box" data-popup="p1">
+<div class="box-content">Welcome letter</div>
+</div>
+<div class="box" data-popup="p2">
+<div class="box-content">Things that made me fall for you</div>
+</div>
+<div class="box" data-popup="p3">
+<div class="box-content">Things that made me love you more</div>
+</div>
+<div class="box" data-popup="p4">
+<div class="box-content">The Letter</div>
+</div>
+</section>
+
+
+<!-- Generic popups -->
+<div class="popup" id="p1">
+<div class="popup-inner">
+<button class="close">✕</button>
+<h3>Welcome letter</h3>
+<p class="popup-text">(placeholder) Write a short welcome message here.</p>
+</div>
+</div>
+
+
+<div class="popup" id="p2">
+<div class="popup-inner">
+<button class="close">✕</button>
+<h3>Things that made me fall for you</h3>
+<p class="popup-text">(placeholder)</p>
+</div>
+</div>
+
+
+<div class="popup" id="p3">
+<div class="popup-inner">
+<button class="close">✕</button>
+<h3>Things that made me love you more</h3>
+<p class="popup-text">(placeholder)</p>
+</div>
+</div>
+
+
+<div class="popup" id="p4">
+<div class="popup-inner">
+<button class="close">✕</button>
+<h3>The Letter</h3>
+<p class="popup-text">(placeholder) Click the mail to open the letter page.</p>
+<img src="assets/mail.png" alt="mail" class="mail-img" id="openLetter" />
+</div>
+</div>
+
+
+<!-- Audio -->
+<audio id="bgMusic" src="assets/music1.mp3" loop></audio>
+<button id="muteBtn" class="mute-btn">🔈</button>
+
+
+<script src="script.js"></script>
+</body>
+</html>

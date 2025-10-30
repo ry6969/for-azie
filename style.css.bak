@@ -1,0 +1,365 @@
+		width: 36px;
+		height: 36px;
+		padding: 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		font-size: 1.1rem;
+		line-height: 0.95;
+		letter-spacing: 0;
+		/* Visually center the X and reduce tall look */
+}
+/* Global styles */
+*{box-sizing:border-box;font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial}
+body{margin:0;background:#f6f4ef;color:#222}
+/* Base button visuals: apply the learn-more look to all buttons but keep
+	 existing sizing (padding/font-size) so components that set sizes remain
+	 unchanged. */
+button{
+	position:relative;
+	display:inline-block;
+	cursor:pointer;
+	outline:none;
+	border:0;
+	vertical-align:middle;
+	text-decoration:none;
+	font-family:inherit;
+	/* DO NOT set padding or font-size here — preserve per-button sizing */
+	color:#382b22;
+	background:#fff0f0;
+	border:2px solid #b18597;
+	border-radius:0.75em;
+	-webkit-transform-style:preserve-3d;
+	transform-style:preserve-3d;
+	-webkit-transition:background 150ms cubic-bezier(0,0,0.58,1), -webkit-transform 150ms cubic-bezier(0,0,0.58,1);
+	transition:transform 150ms cubic-bezier(0,0,0.58,1), background 150ms cubic-bezier(0,0,0.58,1), -webkit-transform 150ms cubic-bezier(0,0,0.58,1);
+}
+
+/* Layered shadow behind the button to create the 3D look */
+button::before{
+	position:absolute;
+	content:'';
+	width:100%;
+	height:100%;
+	top:0;
+	left:0;
+	right:0;
+	bottom:0;
+	background:#f9c4d2;
+	border-radius:inherit;
+	-webkit-box-shadow:0 0 0 2px #b18597, 0 0.625em 0 0 #ffe3e2;
+	box-shadow:0 0 0 2px #b18597, 0 0.625em 0 0 #ffe3e2;
+	-webkit-transform:translate3d(0,0.75em,-1em);
+	transform:translate3d(0,0.75em,-1em);
+	transition:transform 150ms cubic-bezier(0,0,0.58,1), box-shadow 150ms cubic-bezier(0,0,0.58,1), -webkit-transform 150ms cubic-bezier(0,0,0.58,1), -webkit-box-shadow 150ms cubic-bezier(0,0,0.58,1);
+	pointer-events:none; /* don't block button events */
+}
+
+button:hover{
+	background:#ffe9e9;
+	-webkit-transform:translate(0,0.25em);
+	transform:translate(0,0.25em);
+}
+
+button:hover::before{
+	-webkit-box-shadow:0 0 0 2px #b18597, 0 0.5em 0 0 #ffe3e2;
+	box-shadow:0 0 0 2px #b18597, 0 0.5em 0 0 #ffe3e2;
+	-webkit-transform:translate3d(0,0.5em,-1em);
+	transform:translate3d(0,0.5em,-1em);
+}
+
+button:active{
+	background:#ffe9e9;
+	-webkit-transform:translate(0em,0.75em);
+	transform:translate(0em,0.75em);
+}
+
+button:active::before{
+	-webkit-box-shadow:0 0 0 2px #b18597, 0 0 #ffe3e2;
+	box-shadow:0 0 0 2px #b18597, 0 0 #ffe3e2;
+	-webkit-transform:translate3d(0,0,-1em);
+	transform:translate3d(0,0,-1em);
+}
+
+.centered-page{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px}
+
+
+/* Index */
+.profile-circle{width:140px;height:140px;border-radius:50%;overflow:hidden;background:#ddd;display:flex;align-items:center;justify-content:center}
+.profile-circle img{width:100%;height:100%;object-fit:cover}
+.profile-name{margin:12px 0 24px;text-align:center}
+.pw-area{display:flex;gap:8px;align-items:center}
+.pw-area input{padding:10px 12px;border-radius:8px;border:1px solid #ccc}
+.hint-btn{width:36px;height:36px;border-radius:50%;border:none;background:#eee;color:inherit;box-shadow:none}
+.hint-btn::before{display:none}
+.primary{margin-top:18px;padding:10px 18px;border-radius:8px;border:2px solid #b18597;background:#fff0f0;color:#382b22}
+
+
+/* Home page boxes */
+:root{--home-gap:20px}
+
+.boxes-wrapper{display:flex;gap:14px;padding-block:var(--home-gap);padding-inline:28px;flex-wrap:wrap;justify-content:center;align-items:center;flex:1 0 auto}
+.home-header{flex:0 0 auto}
+
+/* remove default h2 margins so spacing can be controlled uniformly */
+.home-header h2{margin:0}
+
+/* Make the Welcome heading larger on the home page (desktop & mobile responsive) */
+body#home .home-header h2{
+	font-size: clamp(1.8rem, 4.5vw, 2.4rem);
+	font-weight: 600;
+	letter-spacing: 0.6px;
+}
+
+/* Use a column flex layout on the home page so content can be vertically centered
+	without forcing a fixed viewport height (prevents unwanted scrolling on mobile) */
+body#home{display:flex;flex-direction:column;min-height:100dvh}
+.box{flex:0 1 260px;max-width:260px;aspect-ratio:9/10;border-radius:18px;display:flex;align-items:center;justify-content:center;background-image:url('assets/box-bg.png');background-size:cover;background-position:center;box-shadow:0 6px 18px rgba(0,0,0,0.08);cursor:pointer}
+.box-content{background:rgba(255,255,255,0.8);padding:12px;border-radius:10px;text-align:center}
+
+/* Remove the mobile blue tap highlight on touch devices */
+button, .box, .mail-img, .popup .close {
+	-webkit-tap-highlight-color: transparent;
+}
+
+/* Press feedback animation: grow slightly then return */
+.box.pressed{animation:pressAnim 180ms ease forwards}
+@keyframes pressAnim{
+	0%{transform:scale(1)}
+	40%{transform:scale(1.06)}
+	100%{transform:scale(1)}
+}
+
+
+/* Popups */
+.popup{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.45);z-index:40}
+.popup.is-open{display:flex}
+.popup .popup-inner{transform-origin:center center}
+.popup.is-open .popup-inner{animation:popupIn 420ms cubic-bezier(.2,.8,.2,1) both}
+@keyframes popupIn{
+	0%{opacity:0;transform:translateY(-12px) scale(.98)}
+	60%{opacity:1;transform:translateY(6px) scale(1.02)}
+	100%{opacity:1;transform:translateY(0) scale(1)}
+}
+.popup-inner{width:90%;max-width:640px;background:white;border-radius:12px;padding:20px;position:relative}
+.popup .close{
+	position:absolute;top:10px;right:10px;
+	background:#fff0f0;
+	border:2px solid #b18597;
+	padding:6px;
+	border-radius:6px;
+	color:#382b22;
+	/* Enable animated style */
+	transition:transform 150ms cubic-bezier(0,0,0.58,1), background 150ms cubic-bezier(0,0,0.58,1);
+}
+.popup .close::before{
+	/* Enable animated shadow for close button */
+	position:absolute;
+	content:'';
+	width:100%;
+	height:100%;
+	top:0;
+	left:0;
+	right:0;
+	bottom:0;
+	background:#f9c4d2;
+	border-radius:inherit;
+	-webkit-box-shadow:0 0 0 2px #b18597, 0 0.625em 0 0 #ffe3e2;
+	box-shadow:0 0 0 2px #b18597, 0 0.625em 0 0 #ffe3e2;
+	-webkit-transform:translate3d(0,0.75em,-1em);
+	transform:translate3d(0,0.75em,-1em);
+	transition:transform 150ms cubic-bezier(0,0,0.58,1), box-shadow 150ms cubic-bezier(0,0,0.58,1), -webkit-transform 150ms cubic-bezier(0,0,0.58,1), -webkit-box-shadow 150ms cubic-bezier(0,0,0.58,1);
+	pointer-events:none;
+}
+.popup .close:hover{
+	background:#ffe9e9;
+	-webkit-transform:translate(0,0.25em);
+	transform:translate(0,0.25em);
+}
+.popup .close:hover::before{
+	-webkit-box-shadow:0 0 0 2px #b18597, 0 0.5em 0 0 #ffe3e2;
+	box-shadow:0 0 0 2px #b18597, 0 0.5em 0 0 #ffe3e2;
+	-webkit-transform:translate3d(0,0.5em,-1em);
+	transform:translate3d(0,0.5em,-1em);
+}
+.popup .close:active{
+	background:#ffe9e9;
+	-webkit-transform:translate(0em,0.75em);
+	transform:translate(0em,0.75em);
+}
+.popup .close:active::before{
+	-webkit-box-shadow:0 0 0 2px #b18597, 0 0 #ffe3e2;
+	box-shadow:0 0 0 2px #b18597, 0 0 #ffe3e2;
+	-webkit-transform:translate3d(0,0,-1em);
+	transform:translate3d(0,0,-1em);
+}
+.mail-img{width:80px;display:block;margin:18px auto 0;cursor:pointer}
+
+
+/* Mute button */
+.mute-btn{
+	position:fixed;right:16px;bottom:16px;
+	border-radius:50%;width:44px;height:44px;
+	border:2px solid #b18597;
+	background:#fff0f0;
+	color:#382b22;
+	box-shadow:0 6px 18px rgba(0,0,0,0.12);
+}
+
+
+/* Letter page */
+.letter-container{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:20px}
+.paper{width:100%;max-width:800px;background:#fff;border-radius:8px;padding:32px;box-shadow:0 10px 40px rgba(0,0,0,0.08)}
+.text-area{min-height:220px}
+.nav-row{display:flex;gap:12px;justify-content:flex-end;margin-top:14px}
+.nav{
+	padding:8px 12px;
+	border-radius:8px;
+	border:2px solid #b18597;
+	background:#fff0f0;
+	color:#382b22;
+	font-weight:600;
+}
+.final-area{margin-top:18px;text-align:center}
+.choice-row{display:flex;gap:12px;justify-content:center}
+.yes{
+	background:#fff0f0;
+	color:#382b22;
+	padding:8px 16px;
+	border-radius:8px;
+	border:2px solid #b18597;
+	font-weight:600;
+	transition:background 150ms cubic-bezier(0,0,0.58,1), transform 150ms cubic-bezier(0,0,0.58,1);
+}
+.yes::before{
+	position:absolute;
+	content:'';
+	width:100%;
+	height:100%;
+	top:0;
+	left:0;
+	right:0;
+	bottom:0;
+	background:#f9c4d2;
+	border-radius:inherit;
+	-webkit-box-shadow:0 0 0 2px #b18597, 0 0.625em 0 0 #ffe3e2;
+	box-shadow:0 0 0 2px #b18597, 0 0.625em 0 0 #ffe3e2;
+	-webkit-transform:translate3d(0,0.75em,-1em);
+	transform:translate3d(0,0.75em,-1em);
+	transition:transform 150ms cubic-bezier(0,0,0.58,1), box-shadow 150ms cubic-bezier(0,0,0.58,1), -webkit-transform 150ms cubic-bezier(0,0,0.58,1), -webkit-box-shadow 150ms cubic-bezier(0,0,0.58,1);
+	pointer-events:none;
+}
+.yes:hover{
+	background:#ffe9e9;
+	-webkit-transform:translate(0,0.25em);
+	transform:translate(0,0.25em);
+}
+.yes:hover::before{
+	-webkit-box-shadow:0 0 0 2px #b18597, 0 0.5em 0 0 #ffe3e2;
+	box-shadow:0 0 0 2px #b18597, 0 0.5em 0 0 #ffe3e2;
+	-webkit-transform:translate3d(0,0.5em,-1em);
+	transform:translate3d(0,0.5em,-1em);
+}
+.yes:active{
+	background:#ffe9e9;
+	-webkit-transform:translate(0em,0.75em);
+	transform:translate(0em,0.75em);
+}
+.yes:active::before{
+	-webkit-box-shadow:0 0 0 2px #b18597, 0 0 #ffe3e2;
+	box-shadow:0 0 0 2px #b18597, 0 0 #ffe3e2;
+	-webkit-transform:translate3d(0,0,-1em);
+	transform:translate3d(0,0,-1em);
+}
+.no{
+	background:#fff0f0;
+	color:#382b22;
+	padding:8px 16px;
+	border-radius:8px;
+	border:2px solid #b18597;
+	font-weight:600;
+	transition:background 150ms cubic-bezier(0,0,0.58,1), transform 150ms cubic-bezier(0,0,0.58,1);
+}
+.no::before{
+	position:absolute;
+	content:'';
+	width:100%;
+	height:100%;
+	top:0;
+	left:0;
+	right:0;
+	bottom:0;
+	background:#f9c4d2;
+	border-radius:inherit;
+	-webkit-box-shadow:0 0 0 2px #b18597, 0 0.625em 0 0 #ffe3e2;
+	box-shadow:0 0 0 2px #b18597, 0 0.625em 0 0 #ffe3e2;
+	-webkit-transform:translate3d(0,0.75em,-1em);
+	transform:translate3d(0,0.75em,-1em);
+	transition:transform 150ms cubic-bezier(0,0,0.58,1), box-shadow 150ms cubic-bezier(0,0,0.58,1), -webkit-transform 150ms cubic-bezier(0,0,0.58,1), -webkit-box-shadow 150ms cubic-bezier(0,0,0.58,1);
+	pointer-events:none;
+}
+.no:hover{
+	background:#ffe9e9;
+	-webkit-transform:translate(0,0.25em);
+	transform:translate(0,0.25em);
+}
+.no:hover::before{
+	-webkit-box-shadow:0 0 0 2px #b18597, 0 0.5em 0 0 #ffe3e2;
+	box-shadow:0 0 0 2px #b18597, 0 0.5em 0 0 #ffe3e2;
+	-webkit-transform:translate3d(0,0.5em,-1em);
+	transform:translate3d(0,0.5em,-1em);
+}
+.no:active{
+	background:#ffe9e9;
+	-webkit-transform:translate(0em,0.75em);
+	transform:translate(0em,0.75em);
+}
+.no:active::before{
+	-webkit-box-shadow:0 0 0 2px #b18597, 0 0 #ffe3e2;
+	box-shadow:0 0 0 2px #b18597, 0 0 #ffe3e2;
+	-webkit-transform:translate3d(0,0,-1em);
+	transform:translate3d(0,0,-1em);
+}
+
+
+/* Fade transitions for paragraphs */
+.fade-enter{opacity:0;transform:translateY(8px)}
+.fade-enter-active{opacity:1;transform:translateY(0);transition:opacity 450ms ease, transform 450ms ease}
+.fade-exit{opacity:1;transform:translateY(0)}
+.fade-exit-active{opacity:0;transform:translateY(-8px);transition:opacity 450ms ease, transform 450ms ease}
+
+
+/* Responsive adjustments */
+
+@media (max-width: 900px){
+	/* Mobile adjustments: add breathing room and make cards short, rounded rectangles */
+	:root{--home-gap:12px}
+	.boxes-wrapper{
+		flex-direction:column;
+		gap:12px; /* reduced spacing to save vertical space */
+		padding-block:var(--home-gap);
+		padding-inline:12px;
+		min-height:auto;
+		justify-content:center; /* vertically center stacked boxes */
+		align-items:center;
+	}
+
+	/* Add breathing room above the header */
+	.home-header{display:flex;justify-content:center;width:100%;margin-top:12px}
+	.home-header h2{text-align:center}
+
+	/* Rounded rectangle cards: make a bit shorter to avoid overflow on small phones */
+	.box{
+		flex:1 1 auto;
+		width:92%; /* 8% inset total */
+		max-width:380px; /* slightly narrower to save vertical space on some phones */
+        aspect-ratio:18/9; /* wider and slightly shorter */
+        /* reduce height further to eliminate overflow on small phones */
+        min-height:44px;
+        border-radius:16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce){
+.fade-enter-active,.fade-exit-active{transition:none}
+}
